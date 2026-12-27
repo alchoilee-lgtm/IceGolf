@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bsyofyoibthcn"]
+
+[ext_resource type="PackedScene" uid="uid://cjpgqs1grhnjg" path="res://player.tscn" id="1_c7s6e"]
+[ext_resource type="PackedScene" uid="uid://bg6f0olkao0v1" path="res://wall.tscn" id="2_wijl4"]
+
+[node name="Map" type="Node2D" unique_id=1528286879]
+
+[node name="Player" parent="." unique_id=1084106246 instance=ExtResource("1_c7s6e")]
+
+[node name="Camera" type="Camera2D" parent="Player" unique_id=259226457]
+position_smoothing_enabled = true
+
+[node name="Walls" type="Node2D" parent="." unique_id=341196036]
+
+[node name="Wall" parent="Walls" unique_id=1994469838 instance=ExtResource("2_wijl4")]
+position = Vector2(717, 2.9999998)
+scale = Vector2(2.930864, 4.982114)
+
+[node name="Wall2" parent="Walls" unique_id=508003477 instance=ExtResource("2_wijl4")]
+position = Vector2(-705.00006, -3.999999)
+scale = Vector2(3.250858, 5.003064)
+
+[node name="Wall3" parent="Walls" unique_id=945368222 instance=ExtResource("2_wijl4")]
+position = Vector2(8, -491.00003)
+rotation = 1.5707964
+scale = Vector2(3.1308584, 8.643065)
+
+[node name="Wall4" parent="Walls" unique_id=2093910648 instance=ExtResource("2_wijl4")]
+position = Vector2(6.999998, 490.00003)
+rotation = 1.5707964
+scale = Vector2(3.2108605, 8.643065)

@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://cjpgqs1grhnjg"]
+
+[ext_resource type="Texture2D" uid="uid://cdm0uujl4p17e" path="res://icon.svg" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://c5uyd4k80aggd" path="res://player.gd" id="1_onrkg"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_onrkg"]
+bounce = 1.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7qj28"]
+radius = 20.024984
+
+[node name="Player" type="RigidBody2D" unique_id=1084106246]
+physics_material_override = SubResource("PhysicsMaterial_onrkg")
+gravity_scale = 0.0
+linear_damp = 0.5
+angular_damp = 2.0
+script = ExtResource("1_onrkg")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1013475285]
+scale = Vector2(0.3359375, 0.3359375)
+texture = ExtResource("1_4flbx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1481316501]
+shape = SubResource("CircleShape2D_7qj28")
+
+[node name="Pivot" type="Marker2D" parent="." unique_id=2092883056]
+top_level = true
+position = Vector2(1.9073486e-06, 0)
+scale = Vector2(0.234375, 0.234375)
+
+[node name="Arrow" type="Sprite2D" parent="Pivot" unique_id=473770620]
+position = Vector2(196.26666, 1.5258789e-05)
+texture = ExtResource("1_4flbx")
+
+[node name="Cooldown" type="Timer" parent="." unique_id=377200134]
+wait_time = 2.0
+
+[connection signal="timeout" from="Cooldown" to="." method="_on_cooldown_timeout"]
