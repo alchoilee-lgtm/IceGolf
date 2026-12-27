@@ -1,9 +1,65 @@
 [gd_scene format=3 uid="uid://bnjbfujrwsxda"]
 
+[ext_resource type="Script" uid="uid://dh4vboru1ioqn" path="res://player3d.gd" id="1_y2yqg"]
+
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_p1i0w"]
 bounce = 1.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_p1i0w"]
+radius = 0.25194377
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_73ytm"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_y2yqg"]
+material = SubResource("StandardMaterial3D_73ytm")
+radius = 0.25
+height = 0.5
+
+[sub_resource type="PhysicalSkyMaterial" id="PhysicalSkyMaterial_2ve6t"]
+turbidity = 0.0
+ground_color = Color(0, 0, 0.03529412, 1)
+
+[sub_resource type="Sky" id="Sky_fji6l"]
+sky_material = SubResource("PhysicalSkyMaterial_2ve6t")
+
+[sub_resource type="Environment" id="Environment_fji6l"]
+background_mode = 2
+sky = SubResource("Sky_fji6l")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_y2yqg"]
+size = Vector3(13.5546875, 1, 7.9833984)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fji6l"]
+size = Vector3(13.450928, 1, 7.989258)
 
 [node name="3d" type="Node3D" unique_id=362698600]
 
 [node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=1933285523]
 physics_material_override = SubResource("PhysicsMaterial_p1i0w")
+script = ExtResource("1_y2yqg")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=1618493248]
+shape = SubResource("SphereShape3D_p1i0w")
+
+[node name="Camera3D" type="Camera3D" parent="RigidBody3D" unique_id=1761825022]
+transform = Transform3D(1, 0, 0, 0, 0.9022352, 0.4312443, 0, -0.4312443, 0.9022352, 0, 2.2843437, 4.608611)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D" unique_id=1875789793]
+mesh = SubResource("SphereMesh_y2yqg")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1228094852]
+environment = SubResource("Environment_fji6l")
+
+[node name="Level" type="StaticBody3D" parent="." unique_id=844704167]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level" unique_id=952980828]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.97367704, 0)
+shape = SubResource("BoxShape3D_y2yqg")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Level" unique_id=1732394652]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.97367704, 0)
+mesh = SubResource("BoxMesh_fji6l")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=350665094]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 3.5786371, 0)
+shadow_enabled = true
