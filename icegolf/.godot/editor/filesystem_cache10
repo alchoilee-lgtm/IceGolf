@@ -1,0 +1,15 @@
+6d3b77f294a95ad2bb592a87da89201d
+::res://::1798410619
+icon.svg::CompressedTexture2D::5009735136955682836::1798410512::1798410623::1::::<><><>0<>0<>457da8ae2b4b323e48ca03e44d4d9593<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
+map.tscn::PackedScene::3700225184696613525::1798410512::0::1::::<><><>0<>0<><>::uid://cjpgqs1grhnjg::::res://player.tscn<>uid://bg6f0olkao0v1::::res://wall.tscn
+player.gd::GDScript::6921258336974461847::1798410512::0::1::::<>RigidBody2D<><>0<>0<><>::
+player.tscn::PackedScene::5435900486979305460::1798410512::0::1::::<><><>0<>0<><>::uid://cdm0uujl4p17e::::res://icon.svg<>uid://c5uyd4k80aggd::::res://player.gd
+wall.tscn::PackedScene::2871898438483287864::1798410512::0::1::::<><><>0<>0<><>::uid://cdm0uujl4p17e::::res://icon.svg
+::res://addons/::1798410512
+::res://addons/godot_super-wakatime/::1798410512
+api_key_prompt.tscn::PackedScene::3919262858641749045::1798410512::0::1::::<><><>0<>0<><>::
+counter.tscn::PackedScene::6849360014225833986::1798410512::0::1::::<><><>0<>0<><>::
+godot_super-wakatime.gd::GDScript::6277149880384411866::1798410512::0::1::::<>EditorPlugin<><>0<>1<><>::
+plugin.cfg::TextFile::-1::1798410512::0::1::::<><><>0<>0<><>::
+README.md::TextFile::-1::1798410512::0::1::::<><><>0<>0<><>::
+utils.gd::GDScript::5251015809120159908::1798410512::0::1::::<>RefCounted<><>0<>0<><>::

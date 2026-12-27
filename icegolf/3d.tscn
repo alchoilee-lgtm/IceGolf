@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bnjbfujrwsxda"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_p1i0w"]
+bounce = 1.0
+
+[node name="3d" type="Node3D" unique_id=362698600]
+
+[node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=1933285523]
+physics_material_override = SubResource("PhysicsMaterial_p1i0w")
