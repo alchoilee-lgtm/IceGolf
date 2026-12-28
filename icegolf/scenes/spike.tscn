@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://jeiuujkcd80y"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kpbrg"]
+albedo_color = Color(1, 0, 0, 1)
+grow = true
+stencil_flags = 2
+stencil_outline_thickness = 1.525
+
+[sub_resource type="PrismMesh" id="PrismMesh_ly3xq"]
+material = SubResource("StandardMaterial3D_kpbrg")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ly3xq"]
+
+[node name="Spike" type="Node2D" unique_id=820013916]
+scale = Vector2(6.76, 6.76)
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1295569323]
+modulate = Color(1, 0, 0, 1)
+position = Vector2(0, 0.70279014)
+rotation = 3.1415927
+scale = Vector2(3.49, 1.4978645)
+mesh = SubResource("PrismMesh_ly3xq")
+
+[node name="MeshInstance2D2" type="MeshInstance2D" parent="." unique_id=319072281]
+modulate = Color(0.7921569, 0, 0, 1)
+position = Vector2(0, -1)
+scale = Vector2(3.49, 1.498)
+mesh = SubResource("PrismMesh_ly3xq")
+
+[node name="MeshInstance2D3" type="MeshInstance2D" parent="." unique_id=1523790482]
+modulate = Color(0.7921569, 0, 0, 1)
+position = Vector2(-0.99999964, -0.14174438)
+rotation = -1.5707964
+scale = Vector2(2.6236367, 1.498)
+mesh = SubResource("PrismMesh_ly3xq")
+
+[node name="MeshInstance2D4" type="MeshInstance2D" parent="." unique_id=333626590]
+modulate = Color(1, 0, 0, 1)
+position = Vector2(1.0368398, -0.14174438)
+rotation = -4.712389
+scale = Vector2(2.6236367, 1.5663322)
+mesh = SubResource("PrismMesh_ly3xq")
+
+[node name="Spike" type="StaticBody2D" parent="." unique_id=1373109601]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Spike" unique_id=1915290899]
+position = Vector2(-8.881784e-16, -0.147929)
+rotation = 3.1415927
+scale = Vector2(0.14, 0.14)
+shape = SubResource("RectangleShape2D_ly3xq")
