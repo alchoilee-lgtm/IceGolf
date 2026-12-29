@@ -1,1 +1,8 @@
-res://3d.tscn
+res://scenes/player.tscn
+res://addons/backstitch/public/resources/diff_editor_theme.tres
+res://scenes/enemy.tscn
+res://code/player.gd
+res://code/enemy.gd
+res://scenes/map.tscn
+res://scenes/enemy_death_particles.tscn
+res://scenes/enemy_death_particles.gd

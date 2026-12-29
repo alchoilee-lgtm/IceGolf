@@ -1,5 +1,7 @@
 extends RigidBody2D
 
+var health = 100
+var speed = 3
 var multiplier = 0
 var arrow_size = 1
 var mouse_pos
@@ -10,16 +12,29 @@ var cooldown = false
 var start_pos_x = 0
 var start_pos_y = 0
 
-func _process(delta: float) -> void:
+
+func _ready():
+	Global.player_mode = "normal"
+
+
+func _physics_process(delta: float) -> void:
+	if Global.player_mode == "shot" and linear_velocity.length() < 500:
+		Global.player_mode = "normal"
+	
+	$"Health Bar".value = health
+	$"Health Bar".position = position - Vector2(35, 50)
+	Global.player_pos = global_position
 	$Pivot.global_position = global_position
 	if Input.is_action_pressed("press") and cooldown == false:
+		$Pivot/Arrow.visible = true
+		Global.player_mode = "preparing"
 		if first_frame_of_pressed:
 			linear_damp = 5
 			angular_damp = 15
 			first_frame_of_pressed = false
-		if multiplier <= 5000:
-			multiplier += 80
-			arrow_size += 0.1
+		if multiplier <= 2500:
+			multiplier += 50
+			arrow_size += 0.05
 			$Pivot/Arrow.position += Vector2.RIGHT * arrow_size
 		lock_rotation = true
 		$Pivot.look_at(get_global_mouse_position())
@@ -27,6 +42,8 @@ func _process(delta: float) -> void:
 	
 	
 	if Input.is_action_just_released("press") and first_frame_of_pressed == false:
+		Global.player_mode = "shot"
+		$Pivot/Arrow.visible = false
 		look_at(get_global_mouse_position())
 		$Cooldown.start()
 		cooldown = true
@@ -38,8 +55,21 @@ func _process(delta: float) -> void:
 		apply_central_impulse(direction * multiplier)
 		multiplier = 0
 		arrow_size = 1
-		$Pivot/Arrow.position = Vector2.ZERO
-
+		$Pivot/Arrow.position = Vector2(100, 0)
+	
+	if Global.player_mode == "normal":
+		if Input.is_action_pressed("up"):
+			linear_velocity.y -= speed
+		if Input.is_action_pressed("down"):
+			linear_velocity.y += speed
+		if Input.is_action_pressed("left"):
+			linear_velocity.x -= speed
+		if Input.is_action_pressed("right"):
+			linear_velocity.x += speed
+	if Global.player_mode == "shot":
+		rotation_degrees += 5
+	else: 
+		look_at(get_global_mouse_position())
 
 func _on_cooldown_timeout() -> void:
 	cooldown = false
@@ -48,3 +78,8 @@ func _on_cooldown_timeout() -> void:
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.name == "Spike":
 		get_tree().reload_current_scene()
+
+
+func _on_area_2d_area_entered(area: Area2D) -> void:
+	if area.is_in_group("enemy") and not Global.player_mode == "shot":
+		health -= 10

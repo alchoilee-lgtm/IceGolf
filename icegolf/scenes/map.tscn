@@ -2,13 +2,26 @@
 
 [ext_resource type="PackedScene" uid="uid://cjpgqs1grhnjg" path="res://scenes/player.tscn" id="1_c7s6e"]
 [ext_resource type="PackedScene" uid="uid://cynfqm5776krg" path="res://scenes/room_1.tscn" id="3_0cso3"]
+[ext_resource type="PackedScene" uid="uid://cn507c63tuvak" path="res://scenes/enemy.tscn" id="3_gldc4"]
 
 [node name="Map" type="Node2D" unique_id=1528286879]
 
 [node name="Player" parent="." unique_id=1084106246 instance=ExtResource("1_c7s6e")]
-position = Vector2(578, 356)
+position = Vector2(558, 334)
 
 [node name="Camera" type="Camera2D" parent="Player" unique_id=259226457]
 position_smoothing_enabled = true
 
 [node name="Room_1" parent="." unique_id=1664811045 instance=ExtResource("3_0cso3")]
+
+[node name="Enemy" parent="." unique_id=2092884884 instance=ExtResource("3_gldc4")]
+position = Vector2(897, 507)
+
+[node name="CharacterBody2D" parent="." unique_id=1854881729 instance=ExtResource("3_gldc4")]
+position = Vector2(859, 208)
+
+[node name="CharacterBody2D2" parent="." unique_id=1355200200 instance=ExtResource("3_gldc4")]
+position = Vector2(261, 491)
+
+[node name="CharacterBody2D3" parent="." unique_id=1782113837 instance=ExtResource("3_gldc4")]
+position = Vector2(258, 205)

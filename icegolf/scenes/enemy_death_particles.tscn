@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dl42vued2gpfs"]
+
+[node name="Enemy Death Particles" type="CPUParticles2D" unique_id=1193367189]
+emitting = false
+amount = 15
+lifetime = 0.85
+one_shot = true
+explosiveness = 1.0
+direction = Vector2(0, 0)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 66.61
+initial_velocity_max = 170.57
+damping_min = 100.0
+damping_max = 140.0
+scale_amount_min = 0.0
+scale_amount_max = 6.45
