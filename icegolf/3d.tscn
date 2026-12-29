@@ -8,7 +8,23 @@ bounce = 1.0
 [sub_resource type="SphereShape3D" id="SphereShape3D_p1i0w"]
 radius = 0.25194377
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y2yqg"]
+render_priority = 1
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+grow = true
+grow_amount = 0.078
+stencil_mode = 3
+stencil_flags = 1
+stencil_compare = 5
+metadata/_stencil_owned = true
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_73ytm"]
+next_pass = SubResource("StandardMaterial3D_y2yqg")
+stencil_mode = 1
+stencil_flags = 2
+stencil_outline_thickness = 0.078
 
 [sub_resource type="SphereMesh" id="SphereMesh_y2yqg"]
 material = SubResource("StandardMaterial3D_73ytm")
