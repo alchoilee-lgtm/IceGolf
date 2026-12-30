@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://b2ess2rdcdwrg"]
+
+[ext_resource type="Script" uid="uid://m8lmggjy443s" path="res://code/shoot_enemy.gd" id="1_1dvww"]
+[ext_resource type="Texture2D" uid="uid://cdm0uujl4p17e" path="res://art/icon.svg" id="2_67my6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ly3xq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gldc4"]
+size = Vector2(46, 46)
+
+[node name="shoot_enemy" type="CharacterBody2D" unique_id=2092884884 groups=["enemy"]]
+modulate = Color(0.14999998, 1, 0, 1)
+script = ExtResource("1_1dvww")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1699987222]
+scale = Vector2(2.17, 2.17)
+shape = SubResource("RectangleShape2D_ly3xq")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=2145176679]
+texture = ExtResource("2_67my6")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1165161040 groups=["enemy"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1990677383]
+shape = SubResource("RectangleShape2D_gldc4")
+
+[node name="cooldown_timer" type="Timer" parent="." unique_id=1209262384]
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited"]
+[connection signal="timeout" from="cooldown_timer" to="." method="_on_cooldown_timer_timeout"]

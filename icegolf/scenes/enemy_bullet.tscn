@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dywhbjy4by3pa"]
+
+[ext_resource type="Texture2D" uid="uid://cdm0uujl4p17e" path="res://art/icon.svg" id="1_d2qol"]
+[ext_resource type="Script" uid="uid://dcms0a8ry8skb" path="res://code/enemy_bullet.gd" id="1_qx7rs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d2qol"]
+size = Vector2(24, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qx7rs"]
+size = Vector2(48, 42.666668)
+
+[node name="enemy_bullet" type="RigidBody2D" unique_id=1310639232]
+collision_layer = 2
+collision_mask = 2
+gravity_scale = 0.0
+script = ExtResource("1_qx7rs")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1549031994]
+modulate = Color(0.31666672, 1, 0, 1)
+scale = Vector2(0.5, 0.1875)
+texture = ExtResource("1_d2qol")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1871109673]
+shape = SubResource("RectangleShape2D_d2qol")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1259011829]
+scale = Vector2(0.5, 0.1875)
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D" unique_id=1743335548]
+shape = SubResource("RectangleShape2D_qx7rs")

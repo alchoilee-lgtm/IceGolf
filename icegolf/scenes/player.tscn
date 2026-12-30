@@ -2,10 +2,17 @@
 
 [ext_resource type="Texture2D" uid="uid://cdm0uujl4p17e" path="res://art/icon.svg" id="1_4flbx"]
 [ext_resource type="Script" uid="uid://c5uyd4k80aggd" path="res://code/player.gd" id="1_onrkg"]
-[ext_resource type="Texture2D" uid="uid://bcougovxm55cb" path="res://art/Ram.png" id="3_qhqgy"]
+[ext_resource type="Texture2D" uid="uid://be1cmxw7rewfa" path="res://art/Ram (2).png" id="3_qhqgy"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_onrkg"]
 bounce = 0.19
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ly3xq"]
+particle_flag_disable_z = true
+direction = Vector3(-1, 0, 0)
+gravity = Vector3(0, 0, 0)
+turbulence_enabled = true
+turbulence_noise_strength = 0.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7qj28"]
 radius = 30.0
@@ -17,12 +24,19 @@ bg_color = Color(0, 0, 0, 1)
 bg_color = Color(0.78, 0.3276, 0.3276, 1)
 
 [node name="Player" type="RigidBody2D" unique_id=1084106246 groups=["player"]]
+collision_layer = 3
+collision_mask = 3
 physics_material_override = SubResource("PhysicsMaterial_onrkg")
 gravity_scale = 0.0
 continuous_cd = 2
 linear_damp = 0.5
 angular_damp = 3.0
 script = ExtResource("1_onrkg")
+
+[node name="Walk Particles" type="GPUParticles2D" parent="." unique_id=159239850]
+position = Vector2(-19, 0)
+amount = 24
+process_material = SubResource("ParticleProcessMaterial_ly3xq")
 
 [node name="Pivot" type="Node2D" parent="." unique_id=218430845]
 top_level = true
@@ -45,14 +59,6 @@ wait_time = 2.0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=367525018]
 shape = SubResource("CircleShape2D_7qj28")
 
-[node name="Ram" type="Sprite2D" parent="." unique_id=2025999210]
-position = Vector2(9.536743e-07, -1.4305115e-06)
-rotation = 1.5707964
-scale = Vector2(1.5, 1.5)
-texture = ExtResource("3_qhqgy")
-region_enabled = true
-region_rect = Rect2(4.937931, 7.668521, 40.505375, 31.289474)
-
 [node name="Health Bar" type="ProgressBar" parent="." unique_id=700300317]
 top_level = true
 offset_left = -39.0
@@ -63,6 +69,13 @@ theme_override_styles/background = SubResource("StyleBoxFlat_glark")
 theme_override_styles/fill = SubResource("StyleBoxFlat_7qj28")
 value = 50.0
 show_percentage = false
+
+[node name="Ram(2)" type="Sprite2D" parent="." unique_id=45775066]
+rotation = 1.5707964
+scale = Vector2(1.2212713, 1.2212713)
+texture = ExtResource("3_qhqgy")
+region_enabled = true
+region_rect = Rect2(6.8861027, 0.7541566, 36.32605, 38.315742)
 
 [connection signal="timeout" from="Cooldown" to="." method="_on_cooldown_timeout"]
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

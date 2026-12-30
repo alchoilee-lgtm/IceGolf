@@ -1,6 +1,6 @@
 78098b89c88a74ebe8c20117b8754620
-::res://::1798572198
-backstitch.cfg::ConfigFile::-1::1798572198::0::1::::<><><>0<>0<><>::
+::res://::1798592303
+backstitch.cfg::ConfigFile::-1::1798582745::0::1::::<><><>0<>0<><>::
 ::res://3d scenes/::1798416971
 3d.tscn::PackedScene::3710406231118284255::1798416945::0::1::::<><><>0<>0<><>::uid://dbtd8wgnqhrdn::::res://3d scenes/player.tscn
 player.tscn::PackedScene::7268916319616498703::1798417881::0::1::::<><><>0<>0<><>::uid://dq58c4up7qpq7::::res://3d scenes/rigid_body_3d.gd
@@ -49,8 +49,8 @@ StatusWarning.svg::DPITexture::2897083735122599691::1798412963::1798412962::1:::
 Tools.svg::DPITexture::3649038243258695777::1798412962::1798412962::1::::<><><>0<>0<>05217c7af0adc099491624dde6697293<>res://.godot/imported/Tools.svg-49431f89340fd449558ee67f0a671e92.dpitex::
 UndoRedo24.svg::DPITexture::8421789618902302726::1798412963::1798412963::1::::<><><>0<>0<>0ee3df2775c945e8fcae70ac0ac4af9c<>res://.godot/imported/UndoRedo24.svg-d51368a0c1c4270ddf0c48093c6b4711.dpitex::
 UndoRedo.svg::DPITexture::8138672110978967717::1798412962::1798412963::1::::<><><>0<>0<>29c2dd252c2c7ecfe84868d179ed4588<>res://.godot/imported/UndoRedo.svg-6bc1d64f059d565a6912eb1e9e7f95ae.dpitex::
-::res://addons/backstitch/public/resources/::1798572226
-diff_editor_theme.tres::Theme::528120737601850229::1798572226::0::1::::<><><>0<>0<><>::
+::res://addons/backstitch/public/resources/::1798582475
+diff_editor_theme.tres::Theme::528120737601850229::1798582475::0::1::::<><><>0<>0<><>::
 highlight_shader.gdshader::Shader::6096556630360830384::1798412964::0::1::::<><><>0<>0<><>::
 loading_circle.gdshader::Shader::500731399030833160::1798412964::0::1::::<><><>0<>0<><>::
 loading_circle.tres::ShaderMaterial::8307040667277909556::1798412964::0::1::::<><><>0<>0<><>::uid://hes8c1f5vbr1::::res://addons/backstitch/public/resources/loading_circle.gdshader
@@ -83,19 +83,27 @@ godot_super-wakatime.gd::GDScript::6277149880384411866::1798415246::0::1::::<>Ed
 plugin.cfg::ConfigFile::-1::1798415246::0::1::::<><><>0<>0<><>::
 README.md::MarkdownFile::-1::1798415246::0::1::::<><><>0<>0<><>::
 utils.gd::GDScript::2098384295156507829::1798415246::0::1::::<>RefCounted<><>0<>0<><>::
-::res://art/::1798447324
+::res://art/::1798579831
 icon.svg::CompressedTexture2D::5009735136955682836::1798415202::1798433173::1::::<><><>0<>0<>c183f3eba85a301e7f4a3f0b309787e0<>res://.godot/imported/icon.svg-2ffe2e9772a318535303737ea3c29287.ctex::
+Ram (2).png::CompressedTexture2D::2720993986862761010::1798579804::1798579831::1::::<><><>0<>0<>bf79b52eee603e2ecc2ebebde989244e<>res://.godot/imported/Ram (2).png-fe8d6fed13f6eea71be61dcc25bde3e0.ctex::
 Ram.png::CompressedTexture2D::2556925482974820749::1798447324::1798447324::1::::<><><>0<>0<>f3cb3e9912d9388237312ddf8767654d<>res://.godot/imported/Ram.png-fa1b1806f2024e19e22572a3bb10f066.ctex::
-::res://code/::1798576537
-enemy.gd::GDScript::8717144116150804812::1798574220::0::1::::<>CharacterBody2D<><>0<>0<><>::
+::res://code/::1798583546
+enemy.gd::GDScript::8717144116150804812::1798579755::0::1::::<>CharacterBody2D<><>0<>0<><>::
+enemy_2.gd::GDScript::4654296467526115204::1798585097::0::1::::<>CharacterBody2D<><>0<>0<><>::
+enemy_death_particles.gd::GDScript::937610618438459039::1798577087::0::1::::<>CPUParticles2D<><>0<>0<><>::
 global.gd::GDScript::9202991549515359989::1798535686::0::1::::<>Node<><>0<>0<><>::
-player.gd::GDScript::6921258336974461847::1798576537::0::1::::<>RigidBody2D<><>0<>0<><>::
-::res://scenes/::1798576621
+player.gd::GDScript::6921258336974461847::1798577317::0::1::::<>RigidBody2D<><>0<>0<><>::
+shoot_enemy.gd::GDScript::911080230838743622::1798583546::0::1::::<>CharacterBody2D<><>0<>0<><>::
+::res://scenes/::1798585005
 default_room.tscn::PackedScene::3867285677593858338::1798509434::0::1::::<><><>0<>0<><>::uid://cdm0uujl4p17e::::res://art/icon.svg
-enemy.tscn::PackedScene::5748802891760564462::1798574220::0::1::::<><><>0<>0<><>::uid://dwgwdcbplc88g::::res://code/enemy.gd<>uid://cdm0uujl4p17e::::res://art/icon.svg
-map.tscn::PackedScene::3700225184696613525::1798574151::0::1::::<><><>0<>0<><>::uid://cjpgqs1grhnjg::::res://scenes/player.tscn<>uid://cynfqm5776krg::::res://scenes/room_1.tscn<>uid://cn507c63tuvak::::res://scenes/enemy.tscn
-player.tscn::PackedScene::5435900486979305460::1798576621::0::1::::<><><>0<>0<><>::uid://cdm0uujl4p17e::::res://art/icon.svg<>uid://c5uyd4k80aggd::::res://code/player.gd<>uid://bcougovxm55cb::::res://art/Ram.png
-enemy_death_particles.tscn::PackedScene::7992884203260951480::1798576950::0::1::::<><><>0<>0<><>::
-room_1.tscn::PackedScene::6484543361290328168::1798508499::0::1::::<><><>0<>0<><>::uid://cdm0uujl4p17e::::res://art/icon.svg
+enemy.tscn::PackedScene::5748802891760564462::1798580389::0::1::::<><><>0<>0<><>::uid://dwgwdcbplc88g::::res://code/enemy.gd<>uid://cdm0uujl4p17e::::res://art/icon.svg
+enemy_2.tscn::PackedScene::5126253072972547574::1798583150::0::1::::<><><>0<>0<><>::uid://b7ktt20d6ilea::::res://code/enemy_2.gd<>uid://cdm0uujl4p17e::::res://art/icon.svg
+enemy_bullet.gd::GDScript::7325549873905842181::1798585097::0::1::::<>RigidBody2D<><>0<>0<><>::
+enemy_bullet.tscn::PackedScene::8889637924830062686::1798585097::0::1::::<><><>0<>0<><>::uid://cdm0uujl4p17e::::res://art/icon.svg<>uid://dcms0a8ry8skb::::res://scenes/enemy_bullet.gd
+enemy_death_particles.tscn::PackedScene::7992884203260951480::1798580422::0::1::::<><><>0<>0<><>::
+map.tscn::PackedScene::3700225184696613525::1798584305::0::1::::<><><>0<>0<><>::uid://cjpgqs1grhnjg::::res://scenes/player.tscn<>uid://cynfqm5776krg::::res://scenes/room_1.tscn<>uid://cn507c63tuvak::::res://scenes/enemy.tscn<>uid://cfbgvy4onig3w::::res://scenes/enemy_2.tscn<>uid://b2ess2rdcdwrg::::res://scenes/shoot_enemy.tscn
+player.tscn::PackedScene::5435900486979305460::1798584344::0::1::::<><><>0<>0<><>::uid://cdm0uujl4p17e::::res://art/icon.svg<>uid://c5uyd4k80aggd::::res://code/player.gd<>uid://be1cmxw7rewfa::::res://art/Ram (2).png
+room_1.tscn::PackedScene::6484543361290328168::1798584655::0::1::::<><><>0<>0<><>::uid://cdm0uujl4p17e::::res://art/icon.svg
+shoot_enemy.tscn::PackedScene::4290903467627550840::1798583235::0::1::::<><><>0<>0<><>::uid://m8lmggjy443s::::res://code/shoot_enemy.gd<>uid://cdm0uujl4p17e::::res://art/icon.svg
 spike.tscn::PackedScene::640479620406186662::1798418667::0::1::::<><><>0<>0<><>::
 wall.tscn::PackedScene::2871898438483287864::1798417975::0::1::::<><><>0<>0<><>::uid://cdm0uujl4p17e::::res://art/icon.svg
