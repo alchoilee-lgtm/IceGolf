@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://cn507c63tuvak"]
+
+[ext_resource type="Script" uid="uid://dwgwdcbplc88g" path="res://code/enemy.gd" id="1_md0e3"]
+[ext_resource type="Texture2D" uid="uid://5fs7jy44r66o" path="res://art/fox.png" id="2_md0e3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ly3xq"]
+size = Vector2(45.161285, 17.51152)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gldc4"]
+size = Vector2(102, 42)
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=2092884884 groups=["enemy"]]
+script = ExtResource("1_md0e3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1699987222]
+position = Vector2(1, 0)
+scale = Vector2(2.17, 2.17)
+shape = SubResource("RectangleShape2D_ly3xq")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1165161040 groups=["enemy"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1990677383]
+position = Vector2(1, 0)
+shape = SubResource("RectangleShape2D_gldc4")
+
+[node name="cooldown_timer" type="Timer" parent="." unique_id=1209262384]
+
+[node name="Fox" type="Sprite2D" parent="." unique_id=708185334]
+position = Vector2(2.3841858e-07, 0)
+rotation = 1.5707964
+scale = Vector2(0.077531315, 0.07753129)
+texture = ExtResource("2_md0e3")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited"]
+[connection signal="timeout" from="cooldown_timer" to="." method="_on_cooldown_timer_timeout"]

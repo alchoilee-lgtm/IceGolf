@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://cjpgqs1grhnjg"]
+
+[ext_resource type="Script" uid="uid://c5uyd4k80aggd" path="res://code/player.gd" id="1_onrkg"]
+[ext_resource type="Texture2D" uid="uid://btwuynatypxpp" path="res://art/RAmmy.png" id="2_g2els"]
+[ext_resource type="Texture2D" uid="uid://cin3wojeqqsyk" path="res://art/pointer.png" id="2_qhqgy"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_onrkg"]
+bounce = 0.19
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ly3xq"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(10, 10, 1)
+direction = Vector3(-1, 0, 0)
+gravity = Vector3(0, 0, 0)
+scale_min = 3.0
+scale_max = 3.0
+turbulence_enabled = true
+turbulence_noise_strength = 0.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7qj28"]
+radius = 30.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_glark"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7qj28"]
+bg_color = Color(0.78, 0.3276, 0.3276, 1)
+
+[node name="Player" type="RigidBody2D" unique_id=1084106246 groups=["player"]]
+collision_layer = 3
+collision_mask = 3
+physics_material_override = SubResource("PhysicsMaterial_onrkg")
+gravity_scale = 0.0
+continuous_cd = 2
+linear_damp = 0.5
+angular_damp = 3.0
+script = ExtResource("1_onrkg")
+
+[node name="Walk Particles" type="GPUParticles2D" parent="." unique_id=159239850]
+position = Vector2(-14, 1)
+amount = 24
+process_material = SubResource("ParticleProcessMaterial_ly3xq")
+
+[node name="Pivot" type="Node2D" parent="." unique_id=218430845]
+top_level = true
+position = Vector2(1.9073486e-06, 0)
+scale = Vector2(0.234375, 0.234375)
+
+[node name="Arrow" type="Sprite2D" parent="Pivot" unique_id=291853091]
+position = Vector2(-5.722046e-06, 7.6293945e-06)
+rotation = 1.5707964
+scale = Vector2(0.27726305, 0.27726305)
+texture = ExtResource("2_qhqgy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1481316501]
+shape = SubResource("CircleShape2D_7qj28")
+
+[node name="Cooldown" type="Timer" parent="." unique_id=377200134]
+wait_time = 2.0
+
+[node name="Area2D" type="Area2D" parent="." unique_id=75097521 groups=["player"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=367525018]
+shape = SubResource("CircleShape2D_7qj28")
+
+[node name="Health Bar" type="ProgressBar" parent="." unique_id=700300317]
+top_level = true
+offset_left = -39.0
+offset_top = -52.0
+offset_right = 40.800003
+offset_bottom = -45.0
+theme_override_styles/background = SubResource("StyleBoxFlat_glark")
+theme_override_styles/fill = SubResource("StyleBoxFlat_7qj28")
+value = 50.0
+show_percentage = false
+
+[node name="RAmmy" type="Sprite2D" parent="." unique_id=1289053929]
+z_index = 1
+rotation = 1.5707964
+scale = Vector2(0.07571912, 0.07571912)
+texture = ExtResource("2_g2els")
+
+[connection signal="timeout" from="Cooldown" to="." method="_on_cooldown_timeout"]
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

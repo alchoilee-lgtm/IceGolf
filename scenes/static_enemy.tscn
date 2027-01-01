@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dxln0lw2gskj5"]
+
+[ext_resource type="Script" uid="uid://dwgwdcbplc88g" path="res://code/enemy.gd" id="1_gvpa0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ly3xq"]
+size = Vector2(45.161285, 17.51152)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gldc4"]
+size = Vector2(102, 42)
+
+[node name="Static Enemy" type="CharacterBody2D" unique_id=2092884884 groups=["enemy"]]
+script = ExtResource("1_gvpa0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1699987222]
+position = Vector2(1, 0)
+scale = Vector2(2.17, 2.17)
+shape = SubResource("RectangleShape2D_ly3xq")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1165161040 groups=["enemy"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1990677383]
+position = Vector2(1, 0)
+shape = SubResource("RectangleShape2D_gldc4")
+
+[node name="cooldown_timer" type="Timer" parent="." unique_id=1209262384]
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited"]
+[connection signal="timeout" from="cooldown_timer" to="." method="_on_cooldown_timer_timeout"]

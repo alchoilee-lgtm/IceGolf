@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://bsyofyoibthcn"]
+
+[ext_resource type="PackedScene" uid="uid://cjpgqs1grhnjg" path="res://scenes/player.tscn" id="1_c7s6e"]
+[ext_resource type="Script" uid="uid://cdyxpc1bwnp2g" path="res://code/map.gd" id="1_nakos"]
+[ext_resource type="Script" uid="uid://wmjg34nvufvs" path="res://scenes/camera.gd" id="3_0cso3"]
+[ext_resource type="VideoStream" uid="uid://bmd0enjd4d22m" path="res://art/New-Piskel.ogv" id="6_2lpho"]
+
+[node name="Map" type="Node2D" unique_id=1528286879]
+script = ExtResource("1_nakos")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1933899119]
+layer = -1
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=580097872]
+offset_left = -79.0
+offset_top = -59.0
+offset_right = 1198.0
+offset_bottom = 704.0
+color = Color(0.62780005, 0.86, 0.82904005, 1)
+
+[node name="Player" parent="." unique_id=1084106246 instance=ExtResource("1_c7s6e")]
+
+[node name="Camera" type="Camera2D" parent="Player" unique_id=259226457]
+position_smoothing_enabled = true
+script = ExtResource("3_0cso3")
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=1460518924]
+visible = false
+offset_left = -1710.0
+offset_top = -1985.0
+offset_right = 2386.0
+offset_bottom = 2111.0
+stream = ExtResource("6_2lpho")
+autoplay = true
