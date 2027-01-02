@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dg727p5iuyp28"]
+
+[ext_resource type="Script" uid="uid://xowiyic5vh5p" path="res://code/transition.gd" id="1_rerct"]
+
+[node name="Transition" type="ColorRect" unique_id=272834367]
+z_index = 1000
+offset_left = -4901.0
+offset_top = -3600.0
+offset_right = 5857.0
+offset_bottom = 5739.0
+color = Color(0, 0, 0, 1)
+script = ExtResource("1_rerct")

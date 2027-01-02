@@ -1,7 +1,7 @@
 extends RigidBody2D
 
 var health = 100
-var speed = 3
+var speed = 200
 var multiplier = 0
 var arrow_size = 1
 var mouse_pos
@@ -11,7 +11,8 @@ var first_time = true
 var cooldown = false
 var start_pos_x = 0
 var start_pos_y = 0
-
+var last_cell
+var current_cell
 
 func _ready():
 	Global.player_mode = "normal"
@@ -20,7 +21,11 @@ func _ready():
 func _physics_process(delta: float) -> void:
 	if Global.player_mode == "shot" and linear_velocity.length() < 500:
 		Global.player_mode = "normal"
-	
+	last_cell = current_cell
+	current_cell = (Vector2(floor(Global.player_pos.x/1152.0), floor(Global.player_pos.y/1152.0)))
+	if last_cell != current_cell:
+		pass
+		#linear_velocity = Vector2.ZERO
 	$"Health Bar".value = health
 	$"Health Bar".position = position - Vector2(35, 50)
 	Global.player_pos = global_position
@@ -57,15 +62,15 @@ func _physics_process(delta: float) -> void:
 		arrow_size = 1
 		$Pivot/Arrow.position = Vector2(100, 0)
 	
-	if Global.player_mode == "normal":
+	if Global.player_mode == "normal" and linear_velocity.length() < 300:
 		if Input.is_action_pressed("up"):
-			linear_velocity.y -= speed
+			linear_velocity.y -= speed * delta
 		if Input.is_action_pressed("down"):
-			linear_velocity.y += speed
+			linear_velocity.y += speed * delta
 		if Input.is_action_pressed("left"):
-			linear_velocity.x -= speed
+			linear_velocity.x -= speed * delta
 		if Input.is_action_pressed("right"):
-			linear_velocity.x += speed
+			linear_velocity.x += speed * delta
 	if Global.player_mode == "shot":
 		rotation_degrees += 5
 	else: 

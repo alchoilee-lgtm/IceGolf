@@ -19,7 +19,7 @@ turbulence_enabled = true
 turbulence_noise_strength = 0.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7qj28"]
-radius = 30.0
+radius = 24.020824
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_glark"]
 bg_color = Color(0, 0, 0, 1)
